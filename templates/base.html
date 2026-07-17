@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Customer Churn Prediction{% endblock %}</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- ================= Navbar ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Customer Churn AI
+
+        </div>
+
+        <ul>
+
+            <li><a href="/">Home</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li><a href="#predict">Prediction</a></li>
+
+            <li><a href="#metrics">Model</a></li>
+
+        </ul>
+
+    </nav>
+
+    {% block content %}
+
+    {% endblock %}
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>Customer Churn Prediction System</h3>
+
+        <p>
+
+            AI Powered Customer Retention Solution
+
+        </p>
+
+        <p>
+
+            Built using Flask • Scikit-Learn • AdaBoost • Machine Learning
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

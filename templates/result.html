@@ -1,0 +1,439 @@
+{% extends "base.html" %}
+
+{% block title %}
+Prediction Result
+{% endblock %}
+
+{% block content %}
+
+<section class="result-container">
+
+    <div class="result-card">
+
+        <!-- AI Icon -->
+
+        <div class="ai-icon">
+
+            <i class="fa-solid fa-robot"></i>
+
+        </div>
+
+        <!-- Heading -->
+
+        <h1>
+
+            AI Prediction Dashboard
+
+        </h1>
+
+        <p style="color:#bdbdbd; margin-bottom:35px;">
+
+            Customer Churn Prediction using AdaBoost Machine Learning Model
+
+        </p>
+
+        <!-- Prediction -->
+
+        <div class="prediction-box">
+
+            <h2>
+
+                {{ prediction }}
+
+            </h2>
+
+            <h3>
+
+                {{ status }}
+
+            </h3>
+
+        </div>
+
+        <br>
+
+        <!-- Probability -->
+
+        <div class="dashboard-card">
+
+            <h3>
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                Churn Probability
+
+            </h3>
+
+            <br>
+
+            <div class="progress-container">
+
+                <div
+                    class="progress-bar"
+                    style="width: {{ probability }}%;">
+
+                    {{ probability }}%
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- Risk Badge -->
+
+        <div class="dashboard-card">
+
+            <h3>
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Customer Risk
+
+            </h3>
+
+            <br>
+
+            {% if risk == "High Risk" %}
+
+                <span class="risk high">
+
+                    {{ risk }}
+
+                </span>
+
+            {% elif risk == "Medium Risk" %}
+
+                <span class="risk medium">
+
+                    {{ risk }}
+
+                </span>
+
+            {% else %}
+
+                <span class="risk low">
+
+                    {{ risk }}
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <br>
+
+        <!-- Confidence -->
+
+        <div class="dashboard-card">
+
+            <h3>
+
+                <i class="fa-solid fa-brain"></i>
+
+                Model Confidence
+
+            </h3>
+
+            <br>
+
+            {% if probability >= 80 %}
+
+                <h2>Very High</h2>
+
+                <p>The model is highly confident about this prediction.</p>
+
+            {% elif probability >= 60 %}
+
+                <h2>High</h2>
+
+                <p>The prediction confidence is good.</p>
+
+            {% elif probability >= 40 %}
+
+                <h2>Medium</h2>
+
+                <p>The prediction has moderate confidence.</p>
+
+            {% else %}
+
+                <h2>Low</h2>
+
+                <p>The model prediction should be interpreted carefully.</p>
+
+            {% endif %}
+
+        </div>
+
+        <br>
+
+        <!-- Recommendation -->
+
+        <div class="dashboard-card">
+
+            <h3>
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                Business Recommendations
+
+            </h3>
+
+            <br>
+
+            <div class="recommend-grid">
+
+                {% for item in recommendation %}
+
+                <div class="recommend-card">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <p>
+
+                        {{ item }}
+
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- Summary -->
+
+        <div class="dashboard-card">
+
+            <h3>
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                Prediction Summary
+
+            </h3>
+
+            <br>
+
+            {% if "Churn" in prediction %}
+
+                <p>
+
+                    This customer has a high likelihood of leaving the company.
+                    Consider offering personalized discounts, loyalty rewards,
+                    or proactive customer support to improve retention.
+
+                </p>
+
+            {% else %}
+
+                <p>
+
+                    This customer is likely to remain with the company.
+                    Continue maintaining service quality and consider
+                    upselling premium plans or additional services.
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <br>
+
+        <!-- Home Button -->
+
+        <a href="/"
+
+           class="home-btn">
+
+            <i class="fa-solid fa-house"></i>
+
+            Predict Another Customer
+
+        </a>
+
+    </div>
+
+</section>
+
+<style>
+
+/* Progress Bar */
+
+.progress-container{
+
+    width:100%;
+
+    height:30px;
+
+    background:#dcdcdc;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    height:100%;
+
+    background:linear-gradient(90deg,#06b6d4,#2563eb);
+
+    color:white;
+
+    font-weight:600;
+
+    text-align:center;
+
+    line-height:30px;
+
+    animation:grow 2s ease;
+
+}
+
+@keyframes grow{
+
+    from{
+
+        width:0;
+
+    }
+
+}
+
+/* Dashboard Card */
+
+.dashboard-card{
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    margin-top:20px;
+
+}
+
+/* Prediction */
+
+.prediction-box{
+
+    padding:30px;
+
+    border-radius:20px;
+
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+
+}
+
+/* Risk */
+
+.risk{
+
+    padding:12px 30px;
+
+    border-radius:30px;
+
+    color:white;
+
+    font-weight:700;
+
+    font-size:18px;
+
+}
+
+.high{
+
+    background:#dc2626;
+
+}
+
+.medium{
+
+    background:#f59e0b;
+
+}
+
+.low{
+
+    background:#16a34a;
+
+}
+
+/* Recommendation */
+
+.recommend-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+.recommend-card{
+
+    padding:20px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.05);
+
+    transition:.3s;
+
+}
+
+.recommend-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.recommend-card i{
+
+    color:#10b981;
+
+    font-size:24px;
+
+    margin-bottom:10px;
+
+}
+
+/* Robot */
+
+.ai-icon{
+
+    font-size:70px;
+
+    color:#38bdf8;
+
+    margin-bottom:20px;
+
+    animation:float 3s infinite ease-in-out;
+
+}
+
+@keyframes float{
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+
+</style>
+
+{% endblock %}

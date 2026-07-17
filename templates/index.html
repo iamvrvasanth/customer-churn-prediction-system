@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Churn Prediction{% endblock %}
+
+{% block content %}
+<section class="hero">
+<div class="container hero-content">
+<h1>Predict Customer Churn with AI</h1>
+<p>Machine Learning powered customer retention.</p>
+<a href="#predict" class="btn-primary">Start Prediction</a>
+</div>
+</section>
+
+<section id="about" class="about-section">
+<div class="container">
+<h2 class="section-title">About</h2>
+<p class="section-subtitle">Predict telecom customer churn using AdaBoost. The form is simplified to 8 key inputs while remaining features are supplied automatically by the backend.</p>
+</div>
+</section>
+
+<section id="metrics" class="metrics-section">
+<div class="container">
+<h2 class="section-title">Model Performance</h2>
+<div class="cards">
+<div class="card"><h3>Accuracy</h3><h1>77.91%</h1></div>
+<div class="card"><h3>Recall</h3><h1>66.45%</h1></div>
+<div class="card"><h3>F1 Score</h3><h1>61.52%</h1></div>
+<div class="card"><h3>ROC-AUC</h3><h1>74.26%</h1></div>
+</div>
+</div>
+</section>
+
+<section class="prediction-section" id="predict">
+<div class="container">
+<h2 class="section-title">Customer Churn Prediction</h2>
+
+<form action="/predict" method="POST" class="prediction-form">
+<div class="form-grid">
+<div class="form-group"><label>Contract</label><select name="Contract"><option>Month-to-month</option><option>One year</option><option>Two year</option></select></div>
+<div class="form-group"><label>Tenure Months</label><input type="number" name="Tenure Months" required></div>
+<div class="form-group"><label>Monthly Charges</label><input type="number" step="0.01" name="Monthly Charges" required></div>
+<div class="form-group"><label>Total Charges</label><input type="number" step="0.01" name="Total Charges" required></div>
+<div class="form-group"><label>Internet Service</label><select name="Internet Service"><option>DSL</option><option>Fiber optic</option><option>No</option></select></div>
+<div class="form-group"><label>Online Security</label><select name="Online Security"><option>Yes</option><option>No</option><option>No internet service</option></select></div>
+<div class="form-group"><label>Tech Support</label><select name="Tech Support"><option>Yes</option><option>No</option><option>No internet service</option></select></div>
+<div class="form-group"><label>Payment Method</label><select name="Payment Method"><option>Electronic check</option><option>Mailed check</option><option>Bank transfer (automatic)</option><option>Credit card (automatic)</option></select></div>
+</div>
+<div class="btn-center"><button class="btn-primary" type="submit">Predict Churn</button></div>
+</form>
+</div>
+</section>
+
+{% endblock %}
